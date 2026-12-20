@@ -44,6 +44,8 @@ class TrainResult:
 
 def prepare_features(df: pd.DataFrame) -> pd.DataFrame:
     """Validate raw customer records and return the model's feature columns."""
+    if df.empty:
+        raise ValueError("No customer records found")
     missing = [c for c in FEATURES if c not in df.columns]
     if missing:
         raise ValueError(f"Missing columns: {', '.join(missing)}")

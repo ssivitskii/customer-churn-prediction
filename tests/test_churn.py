@@ -52,6 +52,11 @@ def test_predict_keeps_order_and_ids_and_handles_new_customer(trained):
     assert list(result[m.ID_COLUMN]) == list(customers[m.ID_COLUMN])
 
 
+def test_rejects_empty_input(trained):
+    with pytest.raises(ValueError, match="No customer records"):
+        m.predict(trained.model, pd.read_csv(EXAMPLES).iloc[0:0])
+
+
 def test_rejects_missing_column(trained):
     customers = pd.read_csv(EXAMPLES).drop(columns="Contract")
     with pytest.raises(ValueError, match="Contract"):
